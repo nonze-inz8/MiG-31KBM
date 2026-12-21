@@ -1,1 +1,3 @@
-MiG-31K Foxhound for Nuclear Option. Model, cockpit and textures made for ddsd; mod framework from the Su-34 Fullback mod.
+MiG-31KBM Foxhound for Nuclear Option.
+Author: nonze (nonze-inz8; model, cockpit and textures originally created under alt account ddsd; mod framework from nonze's Su-34 Fullback mod).
+Licensed under the MIT License (see LICENSE).
