@@ -1,4 +1,5 @@
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace MiG31;
 
@@ -22,23 +23,17 @@ public class MiG31Surfaces : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Expected Obj, but got Unknown
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Invalid comparison between Unknown and I4
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Invalid comparison between Unknown and I4
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Invalid comparison between Unknown and I4
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Expected Obj, but got Unknown
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Expected Obj, but got Unknown
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		if ((Object)aircraft == (Object)null || pivots == null)
+		//IL_0066: Invalid comparison between Unknown and I4
+		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)aircraft == (Object)null || pivots == null)
 		{
 			return;
 		}
@@ -51,7 +46,7 @@ public class MiG31Surfaces : MonoBehaviour
 		{
 			cur = new float[pivots.Length];
 		}
-		GearState gearState = aircraft.gearState;
+		LandingGear.GearState gearState = aircraft.gearState;
 		bool num = (int)gearState == 2 || (int)gearState == 4;
 		float num2 = Mathf.Clamp01(1f - (((Unit)aircraft).speed - 100f) / 30f);
 		float num3 = Mathf.Max(num ? 1f : 0f, num2);
@@ -59,7 +54,7 @@ public class MiG31Surfaces : MonoBehaviour
 		for (int i = 0; i < pivots.Length; i++)
 		{
 			Transform val = pivots[i];
-			if (!((Object)val == (Object)null) && (!((Object)parts[i] != (Object)null) || !parts[i].IsDetached()))
+			if (!((Object)(object)val == (Object)null) && (!((Object)(object)parts[i] != (Object)null) || !parts[i].IsDetached()))
 			{
 				float num4 = sides[i];
 				float num5 = kinds[i] switch

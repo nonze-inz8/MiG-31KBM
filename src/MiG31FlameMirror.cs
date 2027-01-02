@@ -1,4 +1,5 @@
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace MiG31;
 
@@ -10,21 +11,13 @@ public class MiG31FlameMirror : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Expected Obj, but got Unknown
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Expected Obj, but got Unknown
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Expected Obj, but got Unknown
-		//IL_0089: Expected Obj, but got Unknown
-		if (!((Object)src == (Object)null) && !((Object)dst == (Object)null))
+		if (!((Object)(object)src == (Object)null) && !((Object)(object)dst == (Object)null))
 		{
 			if (dst.enabled != src.enabled)
 			{
 				dst.enabled = src.enabled;
 			}
-			if (src.enabled && (Object)dst.sharedMaterial != (Object)src.sharedMaterial)
+			if (src.enabled && (Object)(object)dst.sharedMaterial != (Object)(object)src.sharedMaterial)
 			{
 				dst.sharedMaterial = src.sharedMaterial;
 			}

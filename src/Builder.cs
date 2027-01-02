@@ -8,7 +8,9 @@ using System.Text;
 using BepInEx;
 using HarmonyLib;
 using Mirage;
+using NuclearOption.SavedMission;
 using UnityEngine;
+using Object = UnityEngine.Object;
 using UnityEngine.Rendering;
 
 namespace MiG31;
@@ -69,6 +71,10 @@ internal static class Builder
 
 	private static readonly Dictionary<string, Faction> factionMap = new Dictionary<string, Faction>();
 
+	private static int[] hpIndexMap;
+
+	private static Vector3 gunPortWorld;
+
 	internal static void R(string s)
 	{
 		report.AppendLine(s);
@@ -112,7 +118,7 @@ internal static class Builder
 		{
 			name = name
 		};
-		if (!ImageConversion.LoadImage(val, data, false))
+		if (!(bool)typeof(ImageConversion).GetMethod("LoadImage", new[] { typeof(Texture2D), typeof(byte[]), typeof(bool) }).Invoke(null, new object[] { val, data, false }))
 		{
 			throw new Exception("texture decode " + name);
 		}
@@ -134,11 +140,9 @@ internal static class Builder
 
 	internal static Sprite Silhouette()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Expected Obj, but got Unknown
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		if ((Object)silhouette == (Object)null && !silhouetteTried)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)silhouette == (Object)null && !silhouetteTried)
 		{
 			silhouetteTried = true;
 			try
@@ -252,74 +256,46 @@ internal static class Builder
 
 	public static void Build(Encyclopedia enc)
 	{
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Expected Obj, but got Unknown
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Expected Obj, but got Unknown
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0179: Expected Obj, but got Unknown
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018b: Expected Obj, but got Unknown
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cb: Expected Obj, but got Unknown
-		//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02de: Expected Obj, but got Unknown
-		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f1: Expected Obj, but got Unknown
-		//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0320: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0342: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0356: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0375: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Expected Obj, but got Unknown
+		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0319: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0398: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0604: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0625: Unknown result type (might be due to invalid IL or missing references)
-		//IL_062a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0635: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0640: Unknown result type (might be due to invalid IL or missing references)
-		//IL_064b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0656: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0666: Expected Obj, but got Unknown
-		//IL_0673: Unknown result type (might be due to invalid IL or missing references)
-		//IL_067d: Expected Obj, but got Unknown
-		//IL_06df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e9: Expected Obj, but got Unknown
-		//IL_071b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0725: Expected Obj, but got Unknown
+		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0607: Unknown result type (might be due to invalid IL or missing references)
+		//IL_060c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0617: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0622: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0638: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0648: Expected Obj, but got Unknown
 		report.Clear();
-		R(string.Format("MiG-31KBM Foxhound {0}  {1}", "1.5.5", DateTime.Now));
-		AircraftDefinition donor = enc.aircraft.FirstOrDefault((AircraftDefinition a) =>
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Object)a != (Object)null && ((UnitDefinition)a).jsonKey == "Multirole1";
-		});
-		if ((Object)donor == (Object)null || (Object)((UnitDefinition)donor).unitPrefab == (Object)null)
+		R(string.Format("MiG-31KBM Foxhound {0}  {1}", "3.0.0", DateTime.Now));
+		AircraftDefinition donor = enc.aircraft.FirstOrDefault((AircraftDefinition a) => (Object)(object)a != (Object)null && ((UnitDefinition)a).jsonKey == "Multirole1");
+		if ((Object)(object)donor == (Object)null || (Object)(object)((UnitDefinition)donor).unitPrefab == (Object)null)
 		{
 			throw new Exception("KR-67 (Multirole1) not found in the encyclopedia");
 		}
-		if (enc.aircraft.Any((AircraftDefinition a) =>
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Object)a != (Object)null && ((UnitDefinition)a).jsonKey == "MiG31_Foxhound";
-		}))
+		if (enc.aircraft.Any((AircraftDefinition a) => (Object)(object)a != (Object)null && ((UnitDefinition)a).jsonKey == "MiG31_Foxhound"))
 		{
 			R("already present");
 			return;
@@ -332,7 +308,7 @@ internal static class Builder
 		R($"mesh pack: {pack.objs.Count} objects, {pack.emps.Count} empties, {pack.hinges.Count} hinges, {pack.gauges.Count} gauges");
 		GameObject val = new GameObject("MiG31_TemplateHolder");
 		val.SetActive(false);
-		Object.DontDestroyOnLoad((Object)val);
+		Object.DontDestroyOnLoad((Object)(object)val);
 		((Object)val).hideFlags = (HideFlags)1;
 		GameObject tpl = Object.Instantiate<GameObject>(((UnitDefinition)donor).unitPrefab, val.transform);
 		((Object)tpl).name = "MiG31Foxhound";
@@ -357,7 +333,7 @@ internal static class Builder
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 			return CastPoint(g).position.z > 2f;
 		});
-		if ((Object)lgL == (Object)null || (Object)lgR == (Object)null || (Object)lgF == (Object)null)
+		if ((Object)(object)lgL == (Object)null || (Object)(object)lgR == (Object)null || (Object)(object)lgF == (Object)null)
 		{
 			throw new Exception("KR-67 landing gear not found");
 		}
@@ -419,6 +395,16 @@ internal static class Builder
 		{
 			SetupParameters(par, donor.aircraftParameters);
 		});
+		Step("ordnance", () =>
+		{
+			WeaponManager wm = tpl.GetComponent<Aircraft>()?.weaponManager;
+			MiG31.Ordnance.MiG31OrdnanceRegistry.EnsureRegistered(enc);
+			if (wm != null && MiG31.Ordnance.MiG31OrdnanceRegistry.Mounts.Count > 0)
+			{
+				MiG31.Ordnance.MiG31Loadouts.ApplyWeaponOptions(wm);
+				MiG31.Ordnance.MiG31Loadouts.ApplyPresets(par, wm);
+			}
+		});
 		AircraftDefinition val3 = Object.Instantiate<AircraftDefinition>(donor);
 		((Object)val3).name = "MiG31_Foxhound";
 		((UnitDefinition)val3).jsonKey = "MiG31_Foxhound";
@@ -430,7 +416,7 @@ internal static class Builder
 		((UnitDefinition)val3).width = 13.5f;
 		((UnitDefinition)val3).height = 6.2f;
 		((UnitDefinition)val3).value = 158f;
-		((UnitDefinition)val3).radarSize = 0.55f;
+		((UnitDefinition)val3).radarSize = 0.72f;
 		((UnitDefinition)val3).armorTier = 2f;
 		((UnitDefinition)val3).spawnOffset = ((UnitDefinition)donor).spawnOffset * k;
 		((UnitDefinition)val3).unitPrefab = tpl;
@@ -443,7 +429,7 @@ internal static class Builder
 			maneuverability = 4.5f,
 			maxWeight = 46200f
 		};
-		((Unit)tpl.GetComponent<Aircraft>()).definition = (UnitDefinition)val3;
+		((Unit)tpl.GetComponent<Aircraft>()).definition = (UnitDefinition)(object)val3;
 		NetworkIdentity component = tpl.GetComponent<NetworkIdentity>();
 		component.PrefabHash = UniqueHash();
 		Step("scale", () =>
@@ -456,13 +442,13 @@ internal static class Builder
 		{
 			Encyclopedia.Lookup = new Dictionary<string, UnitDefinition>();
 		}
-		Encyclopedia.Lookup[((UnitDefinition)val3).jsonKey] = (UnitDefinition)val3;
+		Encyclopedia.Lookup[((UnitDefinition)val3).jsonKey] = (UnitDefinition)(object)val3;
 		if (enc.IndexLookup == null)
 		{
 			enc.IndexLookup = new List<INetworkDefinition>();
 		}
 		((INetworkDefinition)val3).LookupIndex = enc.IndexLookup.Count;
-		enc.IndexLookup.Add((INetworkDefinition)val3);
+		enc.IndexLookup.Add((INetworkDefinition)(object)val3);
 		try
 		{
 			AccessTools.Field(typeof(Encyclopedia), "aircraftAndVehiclesCache").SetValue(enc, null);
@@ -524,11 +510,13 @@ internal static class Builder
 
 	private static int UniqueHash()
 	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Expected Obj, but got Unknown
 		HashSet<int> hashSet = new HashSet<int>();
 		NetworkIdentity[] array = Resources.FindObjectsOfTypeAll<NetworkIdentity>();
 		foreach (NetworkIdentity val in array)
 		{
-			if ((Object)(object)val != (Object)null)
+			if ((Object)val != (Object)null)
 			{
 				hashSet.Add(val.PrefabHash);
 			}
@@ -553,10 +541,6 @@ internal static class Builder
 
 	private static HashSet<GameObject> CollectAfterburnerVisuals(GameObject tpl)
 	{
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Expected Obj, but got Unknown
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Expected Obj, but got Unknown
 		HashSet<GameObject> hashSet = new HashSet<GameObject>();
 		JetNozzle[] componentsInChildren = tpl.GetComponentsInChildren<JetNozzle>(true);
 		for (int i = 0; i < componentsInChildren.Length; i++)
@@ -570,11 +554,11 @@ internal static class Builder
 				Traverse val = Traverse.Create(item);
 				Renderer value = val.Field("flameRenderer").GetValue<Renderer>();
 				Renderer value2 = val.Field("nozzleGlowRenderer").GetValue<Renderer>();
-				if ((Object)value != (Object)null)
+				if ((Object)(object)value != (Object)null)
 				{
 					hashSet.Add(((Component)value).gameObject);
 				}
-				if ((Object)value2 != (Object)null)
+				if ((Object)(object)value2 != (Object)null)
 				{
 					hashSet.Add(((Component)value2).gameObject);
 				}
@@ -610,23 +594,21 @@ internal static class Builder
 
 	private static List<Made> BuildVisuals(GameObject tpl, Materials mats)
 	{
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Expected Obj, but got Unknown
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Expected Obj, but got Unknown
+		//IL_0097: Expected Obj, but got Unknown
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Expected Obj, but got Unknown
-		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Expected Obj, but got Unknown
+		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
 		List<Made> list = new List<Made>();
 		int num = 0;
 		foreach (Pack.Obj obj in pack.objs)
 		{
 			Transform val = Find(obj.attach);
-			if ((Object)val == (Object)null)
+			if ((Object)(object)val == (Object)null)
 			{
 				R("!! missing attach " + obj.attach + " for " + obj.name);
 				val = root;
@@ -709,29 +691,23 @@ internal static class Builder
 		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Expected Obj, but got Unknown
-		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Expected Obj, but got Unknown
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0496: Expected Obj, but got Unknown
-		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0534: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0548: Unknown result type (might be due to invalid IL or missing references)
-		//IL_054d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0354: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0525: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0539: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053e: Unknown result type (might be due to invalid IL or missing references)
 		(string, LandingGear)[] array = new (string, LandingGear)[3]
 		{
 			("F", lgF),
@@ -754,7 +730,7 @@ internal static class Builder
 			Set(item, "wheelRadius", val.extents.y);
 			R($"gear {grp}: castPoint {V(val2.position)} moved {V(val5)}  wheel radius {val.extents.y:F3}");
 			Transform parent = val6.parent;
-			while ((Object)parent != (Object)null && (Object)((Component)parent).GetComponent<UnitPart>() == (Object)null)
+			while ((Object)(object)parent != (Object)null && (Object)(object)((Component)parent).GetComponent<UnitPart>() == (Object)null)
 			{
 				parent = parent.parent;
 			}
@@ -796,7 +772,7 @@ internal static class Builder
 			{
 				Transform val7 = FindUnder(root, "gearLight_F_effects");
 				Made made4 = list.FirstOrDefault((Made m) => m.o.name == "MiG31_Gear_F_cylinder_011");
-				if ((Object)val7 != (Object)null && made4 != null && HasE("Light_Landing_Gear_F"))
+				if ((Object)(object)val7 != (Object)null && made4 != null && HasE("Light_Landing_Gear_F"))
 				{
 					val7.SetParent(made4.go.transform, true);
 					AimGearLight(val7, E("Light_Landing_Gear_F") - new Vector3(0f, 0f, 0.12f));
@@ -985,32 +961,24 @@ internal static class Builder
 		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0129: Expected Obj, but got Unknown
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Expected Obj, but got Unknown
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
 		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b0: Expected Obj, but got Unknown
-		//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bd: Expected Obj, but got Unknown
-		//IL_046c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0477: Expected Obj, but got Unknown
-		//IL_048a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0495: Expected Obj, but got Unknown
-		//IL_04a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b3: Expected Obj, but got Unknown
-		//IL_04c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d1: Expected Obj, but got Unknown
-		//IL_05c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05cd: Expected Obj, but got Unknown
-		//IL_0684: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0696: Unknown result type (might be due to invalid IL or missing references)
-		//IL_069d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b2: Expected Obj, but got Unknown
+		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fa: Expected Obj, but got Unknown
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0342: Expected Obj, but got Unknown
+		//IL_0670: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0682: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0689: Unknown result type (might be due to invalid IL or missing references)
+		//IL_068e: Unknown result type (might be due to invalid IL or missing references)
 		Aircraft component = tpl.GetComponent<Aircraft>();
 		Transform transform = ((Component)component.pilots[0]).transform;
 		Transform cockpitViewPoint = ((Unit)component).cockpitViewPoint;
@@ -1023,13 +991,8 @@ internal static class Builder
 		ck.aircraft = component;
 		ck.kr = tpl.GetComponentInChildren<Cockpit>(true);
 		ck.pilotBones = ArmBones(transform);
-		Transform val2 = ((IEnumerable)transform).Cast<Transform>().FirstOrDefault((Transform c) =>
-		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0011: Expected Obj, but got Unknown
-			return (Object)((Component)c).GetComponent<Animator>() != (Object)null;
-		});
-		if ((Object)val2 != (Object)null)
+		Transform val2 = ((IEnumerable)transform).Cast<Transform>().FirstOrDefault((Transform c) => (Object)(object)((Component)c).GetComponent<Animator>() != (Object)null);
+		if ((Object)(object)val2 != (Object)null)
 		{
 			GameObject val3 = Object.Instantiate<GameObject>(((Component)val2).gameObject, transform.parent);
 			((Object)val3).name = "MiG31_navigator";
@@ -1038,7 +1001,7 @@ internal static class Builder
 			Collider[] componentsInChildren = val3.GetComponentsInChildren<Collider>(true);
 			for (int num = 0; num < componentsInChildren.Length; num++)
 			{
-				Object.DestroyImmediate((Object)componentsInChildren[num]);
+				Object.DestroyImmediate((Object)(object)componentsInChildren[num]);
 			}
 			ck.navigator = val3;
 			ck.navBones = ArmBones(val3.transform);
@@ -1048,14 +1011,14 @@ internal static class Builder
 		ck.stickN = Pivot("Navigator", "Stick");
 		ck.thrP = Pivot("Pilot", "Throttle");
 		ck.thrN = Pivot("Navigator", "Throttle");
-		ck.gripStickP = (((Object)(object)ck.stickP != (Object)null) ? ck.stickP.GetChild(ck.stickP.childCount - 1) : null);
-		ck.gripStickN = (((Object)(object)ck.stickN != (Object)null) ? ck.stickN.GetChild(ck.stickN.childCount - 1) : null);
-		ck.gripThrP = (((Object)(object)ck.thrP != (Object)null) ? ck.thrP.GetChild(ck.thrP.childCount - 1) : null);
-		ck.gripThrN = (((Object)(object)ck.thrN != (Object)null) ? ck.thrN.GetChild(ck.thrN.childCount - 1) : null);
+		ck.gripStickP = (((Object)ck.stickP != (Object)null) ? ck.stickP.GetChild(ck.stickP.childCount - 1) : null);
+		ck.gripStickN = (((Object)ck.stickN != (Object)null) ? ck.stickN.GetChild(ck.stickN.childCount - 1) : null);
+		ck.gripThrP = (((Object)ck.thrP != (Object)null) ? ck.thrP.GetChild(ck.thrP.childCount - 1) : null);
+		ck.gripThrN = (((Object)ck.thrN != (Object)null) ? ck.thrN.GetChild(ck.thrN.childCount - 1) : null);
 		Transform[] array = new Transform[4] { ck.gripStickP, ck.gripStickN, ck.gripThrP, ck.gripThrN };
 		foreach (Transform val4 in array)
 		{
-			if ((Object)val4 != (Object)null && !((Object)val4).name.StartsWith("MiG31_grip"))
+			if ((Object)(object)val4 != (Object)null && !((Object)val4).name.StartsWith("MiG31_grip"))
 			{
 				R("!! grip order " + ((Object)val4).name);
 			}
@@ -1063,7 +1026,7 @@ internal static class Builder
 		ck.crew = (from m in made
 			where (m.o.flags & 0x20) != 0 && m.o.name.Contains("Seat")
 			select m.go).ToArray();
-		R($"controls: stickP {(Object)ck.stickP != (Object)null} stickN {(Object)ck.stickN != (Object)null} thrP {(Object)ck.thrP != (Object)null} thrN {(Object)ck.thrN != (Object)null}  seats {ck.crew.Length}");
+		R($"controls: stickP {(Object)(object)ck.stickP != (Object)null} stickN {(Object)(object)ck.stickN != (Object)null} thrP {(Object)(object)ck.thrP != (Object)null} thrN {(Object)(object)ck.thrN != (Object)null}  seats {ck.crew.Length}");
 		Step("gauges", () =>
 		{
 			BuildGauges(ck, cockpitPart, mats);
@@ -1078,7 +1041,7 @@ internal static class Builder
 		ck.screens = array2.Select((string n) => made.FirstOrDefault((Made m) => m.o.name == n)?.mr).ToArray();
 		for (int num3 = 0; num3 < ck.screens.Length; num3++)
 		{
-			if ((Object)ck.screens[num3] != (Object)null)
+			if ((Object)(object)ck.screens[num3] != (Object)null)
 			{
 				((Renderer)ck.screens[num3]).sharedMaterial = mats.Screen(array2[num3]);
 				Pack.Obj obj = pack.Get(array2[num3]);
@@ -1102,12 +1065,7 @@ internal static class Builder
 				}
 			}
 		}
-		R($"screens: {ck.screens.Count((MeshRenderer s) =>
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Object)s != (Object)null;
-		})}/{array2.Length}");
+		R($"screens: {ck.screens.Count((MeshRenderer s) => (Object)(object)s != (Object)null)}/{array2.Length}");
 		Transform Pivot(string who, string what)
 		{
 			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
@@ -1141,155 +1099,153 @@ internal static class Builder
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Expected Obj, but got Unknown
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
 		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c4: Expected Obj, but got Unknown
-		//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bf: Expected Obj, but got Unknown
+		//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0307: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0319: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0321: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0326: Unknown result type (might be due to invalid IL or missing references)
 		//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0330: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0332: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0340: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0347: Unknown result type (might be due to invalid IL or missing references)
 		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
 		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0363: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0368: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
 		//IL_036a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0372: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0378: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0391: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0396: Unknown result type (might be due to invalid IL or missing references)
 		//IL_039b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0402: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0407: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0439: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0454: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0459: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0474: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0479: Unknown result type (might be due to invalid IL or missing references)
+		//IL_048f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0494: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0499: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0503: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0543: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0548: Unknown result type (might be due to invalid IL or missing references)
+		//IL_054a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_054f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0554: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0556: Unknown result type (might be due to invalid IL or missing references)
 		//IL_055b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0560: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0562: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0567: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0572: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0573: Unknown result type (might be due to invalid IL or missing references)
+		//IL_056d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_056e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_057c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0581: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0586: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ef: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05f4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0612: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0618: Unknown result type (might be due to invalid IL or missing references)
+		//IL_060d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0613: Unknown result type (might be due to invalid IL or missing references)
+		//IL_061a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_061f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0624: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0629: Unknown result type (might be due to invalid IL or missing references)
-		//IL_063d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0643: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0638: Unknown result type (might be due to invalid IL or missing references)
+		//IL_063e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0645: Unknown result type (might be due to invalid IL or missing references)
 		//IL_064a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_064f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0654: Unknown result type (might be due to invalid IL or missing references)
 		Pack.Obj obj = pack.Get("HUD_Glass_1");
-		if (obj == null || (Object)mats.Hud == (Object)null)
+		if (obj == null || (Object)(object)mats.Hud == (Object)null)
 		{
 			R("!! no HUD (glass or additive material missing)");
 			return;
@@ -1309,12 +1265,30 @@ internal static class Builder
 		}
 		c /= (float)array.Length;
 		Vector3 val2 = Vector3.zero;
-		array2 = obj.n;
-		foreach (Vector3 val3 in array2)
+		// Use the first non-degenerate triangle cross product so double-sided HUD_Glass_1 never cancels to zero
+		if (obj.idx != null && obj.idx.Length > 0 && obj.idx[0] != null)
 		{
-			val2 += val3;
+			int[] tris = obj.idx[0];
+			for (int t = 0; t + 2 < tris.Length; t += 3)
+			{
+				Vector3 fn = Vector3.Cross(array[tris[t + 1]] - array[tris[t]], array[tris[t + 2]] - array[tris[t]]);
+				if (fn.sqrMagnitude > 1E-8f)
+				{
+					val2 = fn.normalized;
+					break;
+				}
+			}
 		}
-		val2.Normalize();
+		if (val2.sqrMagnitude < 1E-4f && obj.n != null && obj.n.Length > 0)
+		{
+			Vector3 refN = obj.n[0];
+			for (int ni = 0; ni < obj.n.Length; ni++)
+			{
+				Vector3 nn = obj.n[ni];
+				val2 += (Vector3.Dot(nn, refN) >= 0f) ? nn : -nn;
+			}
+			val2 = (val2.sqrMagnitude > 1E-6f) ? val2.normalized : Vector3.forward;
+		}
 		if (Vector3.Dot(val2, eye - c) < 0f)
 		{
 			val2 = -val2;
@@ -1369,7 +1343,24 @@ internal static class Builder
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			return q.y;
 		}));
-		Vector2[] hudPoly = source.OrderBy((Vector2 q) =>
+		List<Vector2> uniquePoly = new List<Vector2>();
+		foreach (Vector2 q in source)
+		{
+			bool dup = false;
+			for (int ui = 0; ui < uniquePoly.Count; ui++)
+			{
+				if ((uniquePoly[ui] - q).sqrMagnitude < 1E-8f)
+				{
+					dup = true;
+					break;
+				}
+			}
+			if (!dup)
+			{
+				uniquePoly.Add(q);
+			}
+		}
+		Vector2[] hudPoly = uniquePoly.OrderBy((Vector2 q) =>
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
@@ -1663,157 +1654,119 @@ internal static class Builder
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07c6: Expected Obj, but got Unknown
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Expected Obj, but got Unknown
-		//IL_07ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0988: Unknown result type (might be due to invalid IL or missing references)
-		//IL_098d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0991: Unknown result type (might be due to invalid IL or missing references)
-		//IL_099c: Expected Obj, but got Unknown
+		//IL_077c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0933: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0938: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0238: Expected Obj, but got Unknown
 		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0259: Expected Obj, but got Unknown
-		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0946: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_096e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02be: Expected Obj, but got Unknown
-		//IL_09ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09f9: Expected Obj, but got Unknown
-		//IL_09a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09c9: Expected Obj, but got Unknown
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0858: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0863: Expected Obj, but got Unknown
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e8: Expected Obj, but got Unknown
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_089c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0850: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0867: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0872: Expected Obj, but got Unknown
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a17: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a2f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Expected Obj, but got Unknown
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0301: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030c: Expected Obj, but got Unknown
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0319: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0b74: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0b7f: Expected Obj, but got Unknown
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Expected Obj, but got Unknown
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0322: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032d: Expected Obj, but got Unknown
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0521: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0528: Expected Obj, but got Unknown
-		//IL_0542: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0556: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0576: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0582: Unknown result type (might be due to invalid IL or missing references)
-		//IL_058d: Expected Obj, but got Unknown
-		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
-		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_087e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_089e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ee: Expected Obj, but got Unknown
+		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+		//IL_051c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0336: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0340: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0364: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0369: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0375: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0386: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0392: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0399: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Expected Obj, but got Unknown
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03af: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03df: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_059c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0409: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0412: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05cf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0414: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0420: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0422: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0426: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0431: Expected Obj, but got Unknown
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0443: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0609: Unknown result type (might be due to invalid IL or missing references)
-		//IL_060e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_061b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0626: Expected Obj, but got Unknown
-		//IL_044e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0453: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0449: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0653: Unknown result type (might be due to invalid IL or missing references)
-		//IL_062f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_063a: Expected Obj, but got Unknown
-		//IL_0675: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0643: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0648: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0684: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0710: Unknown result type (might be due to invalid IL or missing references)
-		//IL_072e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0742: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0756: Unknown result type (might be due to invalid IL or missing references)
-		//IL_076a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0454: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0475: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0477: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0493: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_060a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_063b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_065d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_067a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0692: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_070d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0721: Unknown result type (might be due to invalid IL or missing references)
 		int num = 0;
 		List<Renderer> list = new List<Renderer>();
 		List<Renderer> list2 = new List<Renderer>();
@@ -1826,12 +1779,10 @@ internal static class Builder
 			Set(val3, "IRMin", 1.8f);
 			Set(val3, "IRMax", 7.5f);
 			Transform value = Traverse.Create((object)val3).Field("thrustTransform").GetValue<Transform>();
-			float num2 = 0f;
-			num2 = ((!((Object)value != (Object)null)) ? tpl.transform.InverseTransformPoint(((Component)val3).transform.position).x : tpl.transform.InverseTransformPoint(value.position).x);
-			string text = ((num2 >= 0f) ? "R" : "L");
+			string text = ((((!((Object)(object)value != (Object)null)) ? tpl.transform.InverseTransformPoint(((Component)val3).transform.position).x : tpl.transform.InverseTransformPoint(value.position).x) >= 0f) ? "R" : "L");
 			Vector3 val4 = ((text == "L") ? val2 : val);
-			Vector3 val5 = (((Object)value != (Object)null) ? value.position : ((Component)val3).transform.position);
-			if ((Object)value != (Object)null)
+			Vector3 val5 = (((Object)(object)value != (Object)null) ? value.position : ((Component)val3).transform.position);
+			if ((Object)(object)value != (Object)null)
 			{
 				value.position = val4;
 				value.rotation = tpl.transform.rotation;
@@ -1840,7 +1791,7 @@ internal static class Builder
 			if (value2 != null)
 			{
 				ParticleSystem value3 = Traverse.Create(value2).Field("system").GetValue<ParticleSystem>();
-				if ((Object)value3 != (Object)null)
+				if ((Object)(object)value3 != (Object)null)
 				{
 					((Component)value3).transform.position = val4;
 					((Component)value3).gameObject.SetActive(true);
@@ -1866,10 +1817,10 @@ internal static class Builder
 				val7.transform.position = val4;
 				val7.transform.rotation = tpl.transform.rotation;
 				val7.transform.localScale = new Vector3(0.85f, 0.85f, 1.3f);
-				Quaternion val8 = (((Object)value4 != (Object)null) ? ((Component)value4).transform.rotation : tpl.transform.rotation);
-				Vector3 localScale = (((Object)value4 != (Object)null) ? ((Component)value4).transform.lossyScale : Vector3.one);
-				Vector3 val9 = (((Object)value4 != (Object)null) ? ((Component)value4).transform.position : val5);
-				if ((Object)value4 != (Object)null)
+				Quaternion val8 = (((Object)(object)value4 != (Object)null) ? ((Component)value4).transform.rotation : tpl.transform.rotation);
+				Vector3 localScale = (((Object)(object)value4 != (Object)null) ? ((Component)value4).transform.lossyScale : Vector3.one);
+				Vector3 val9 = (((Object)(object)value4 != (Object)null) ? ((Component)value4).transform.position : val5);
+				if ((Object)(object)value4 != (Object)null)
 				{
 					((Component)value4).gameObject.SetActive(true);
 					value4.enabled = true;
@@ -1885,23 +1836,23 @@ internal static class Builder
 						Vector3.back
 					};
 					Vector3 val11 = Vector3.forward;
-					float num3 = -2f;
+					float num2 = -2f;
 					Vector3[] array4 = array3;
 					foreach (Vector3 val12 in array4)
 					{
-						float num4 = Vector3.Dot(val8 * val12, val10);
-						if (num4 > num3)
+						float num3 = Vector3.Dot(val8 * val12, val10);
+						if (num3 > num2)
 						{
-							num3 = num4;
+							num2 = num3;
 							val11 = val12;
 						}
 					}
 					Quaternion val13 = Quaternion.FromToRotation(val8 * val11, val10) * val8;
-					float num5 = Vector3.Dot(val9 - (((Object)value != (Object)null && ((Component)value4).transform.IsChildOf(value)) ? value.position : val5), val10);
-					num5 = Mathf.Clamp(num5, -0.5f, 3f);
-					((Component)value4).transform.localPosition = new Vector3(0f, 0f, (0f - num5) / 1.3f);
+					float num4 = Vector3.Dot(val9 - (((Object)(object)value != (Object)null && ((Component)value4).transform.IsChildOf(value)) ? value.position : val5), val10);
+					num4 = Mathf.Clamp(num4, -0.5f, 3f);
+					((Component)value4).transform.localPosition = new Vector3(0f, 0f, (0f - num4) / 1.3f);
 					((Component)value4).transform.localRotation = Quaternion.Inverse(tpl.transform.rotation) * val13;
-					R($"flame {text}: axis {val11} was {Vector3.Angle(val8 * val11, val10):F1} deg off, along {num5:F2}");
+					R($"flame {text}: axis {val11} was {Vector3.Angle(val8 * val11, val10):F1} deg off, along {num4:F2}");
 					((Component)value4).transform.localScale = localScale;
 				}
 				GameObject val14 = new GameObject($"MiG31_GlowScaler_{text}_{num}");
@@ -1909,7 +1860,7 @@ internal static class Builder
 				val14.transform.position = val4;
 				val14.transform.rotation = tpl.transform.rotation;
 				val14.transform.localScale = new Vector3(1f, 1.58f, 1f);
-				if ((Object)value5 != (Object)null)
+				if ((Object)(object)value5 != (Object)null)
 				{
 					((Component)value5).gameObject.SetActive(true);
 					value5.enabled = true;
@@ -1922,23 +1873,23 @@ internal static class Builder
 					{
 						Bounds val15 = value5.localBounds;
 						MeshFilter component = ((Component)value5).GetComponent<MeshFilter>();
-						if ((Object)component != (Object)null && (Object)component.sharedMesh != (Object)null)
+						if ((Object)(object)component != (Object)null && (Object)(object)component.sharedMesh != (Object)null)
 						{
 							val15 = component.sharedMesh.bounds;
 						}
 						float nozzleGlowRadius = MiG31Plugin.NozzleGlowRadius;
-						float num6 = ((val15.size.x > 0.01f) ? (2f * nozzleGlowRadius / val15.size.x) : 1f);
-						float num7 = ((val15.size.y > 0.01f) ? (2f * nozzleGlowRadius / val15.size.y) : 1f);
-						val14.transform.localScale = new Vector3(num6, num7, 1f);
+						float num5 = ((val15.size.x > 0.01f) ? (2f * nozzleGlowRadius / val15.size.x) : 1f);
+						float num6 = ((val15.size.y > 0.01f) ? (2f * nozzleGlowRadius / val15.size.y) : 1f);
+						val14.transform.localScale = new Vector3(num5, num6, 1f);
 						((Component)value5).transform.localPosition = new Vector3(0f - val15.center.x, 0f - val15.center.y, 0f - val15.center.z + MiG31Plugin.NozzleGlowDepth);
-						R($"glow {text}: mesh {val15.size.x:F3} x {val15.size.y:F3} x {val15.size.z:F3} centre {val15.center} -> scale {num6:F2} x {num7:F2} (radius {nozzleGlowRadius:F2} m)");
+						R($"glow {text}: mesh {val15.size.x:F3} x {val15.size.y:F3} x {val15.size.z:F3} centre {val15.center} -> scale {num5:F2} x {num6:F2} (radius {nozzleGlowRadius:F2} m)");
 					}
 					catch (Exception ex)
 					{
 						R("!! glow size: " + ex.Message);
 					}
 				}
-				if ((Object)value6 != (Object)null)
+				if ((Object)(object)value6 != (Object)null)
 				{
 					value6.position = val4;
 				}
@@ -1958,7 +1909,7 @@ internal static class Builder
 				Renderer val17 = list[k];
 				MeshFilter component2 = ((Component)val16).GetComponent<MeshFilter>();
 				MeshFilter component3 = ((Component)val17).GetComponent<MeshFilter>();
-				if ((Object)component2 != (Object)null && (Object)component3 != (Object)null)
+				if ((Object)(object)component2 != (Object)null && (Object)(object)component3 != (Object)null)
 				{
 					component3.sharedMesh = component2.sharedMesh;
 				}
@@ -1979,17 +1930,17 @@ internal static class Builder
 		{
 			Transform val18 = Find("thrustTransform_" + text2);
 			Vector3 position = E("Thrust_" + text2);
-			if ((Object)val18 != (Object)null)
+			if ((Object)(object)val18 != (Object)null)
 			{
 				val18.position = position;
 				Transform val19 = FindUnder(val18, "heat_haze_" + text2);
-				if ((Object)val19 != (Object)null)
+				if ((Object)(object)val19 != (Object)null)
 				{
 					val19.position = position;
 				}
 			}
 			Transform val20 = Find("navlight_" + text2 + "_effects");
-			if ((Object)val20 != (Object)null)
+			if ((Object)(object)val20 != (Object)null)
 			{
 				val20.position = E((text2 == "L") ? "NavLight_L_Red" : "NavLight_R_Green");
 				R("navlight " + text2 + " -> " + V(val20.position));
@@ -1998,25 +1949,25 @@ internal static class Builder
 			Move("wingVapor_" + text2, "WingVapor_" + text2);
 			Move("flareEjector_" + text2, "Countermeasures_" + text2);
 		}
-		float num8 = 16350f;
+		float num7 = 16350f;
 		FuelTank[] componentsInChildren2 = tpl.GetComponentsInChildren<FuelTank>(true);
-		float num9 = 0f;
+		float num8 = 0f;
 		FuelTank[] array6 = componentsInChildren2;
 		foreach (FuelTank o in array6)
 		{
-			num9 += Get<float>(o, "fuelCapacity");
+			num8 += Get<float>(o, "fuelCapacity");
 		}
-		float num10 = ((num9 > 0f) ? (num8 / num9) : 1.4756f);
-		float num11 = 0f;
+		float num9 = ((num8 > 0f) ? (num7 / num8) : 1.4756f);
+		float num10 = 0f;
 		array6 = componentsInChildren2;
 		foreach (FuelTank o2 in array6)
 		{
-			Mul(o2, "fuelCapacity", num10);
-			num11 += Get<float>(o2, "fuelCapacity");
+			Mul(o2, "fuelCapacity", num9);
+			num10 += Get<float>(o2, "fuelCapacity");
 		}
-		R($"fuel: calibrated to real-world MiG-31 capacity: {num11:F0} kg (x{num10:F3})");
+		R($"fuel: calibrated to real-world MiG-31 capacity: {num10:F0} kg (x{num9:F3})");
 		Radar componentInChildren = tpl.GetComponentInChildren<Radar>(true);
-		if ((Object)componentInChildren != (Object)null)
+		if ((Object)(object)componentInChildren != (Object)null)
 		{
 			componentInChildren.RadarParameters.maxRange *= 1.9f;
 			componentInChildren.RadarParameters.maxSignal *= 1.5f;
@@ -2027,11 +1978,9 @@ internal static class Builder
 
 	private static void Move(string kr, string emp)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected Obj, but got Unknown
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		Transform val = Find(kr);
-		if ((Object)val == (Object)null || !HasE(emp))
+		if ((Object)(object)val == (Object)null || !HasE(emp))
 		{
 			R("!! move " + kr + " -> " + emp + " failed");
 		}
@@ -2043,23 +1992,19 @@ internal static class Builder
 
 	private static void SetupWeapons(GameObject tpl)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Expected Obj, but got Unknown
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Expected Obj, but got Unknown
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
 		WeaponManager weaponManager = tpl.GetComponent<Aircraft>().weaponManager;
-		if ((Object)weaponManager == (Object)null || weaponManager.hardpointSets == null)
+		if ((Object)(object)weaponManager == (Object)null || weaponManager.hardpointSets == null)
 		{
 			R("!! no weapon manager");
 			return;
@@ -2071,7 +2016,7 @@ internal static class Builder
 			for (int j = 0; j < val.hardpoints.Count; j++)
 			{
 				Hardpoint val2 = val.hardpoints[j];
-				if ((Object)(val2?.transform) == (Object)null)
+				if ((Object)(object)val2?.transform == (Object)null)
 				{
 					continue;
 				}
@@ -2201,6 +2146,7 @@ internal static class Builder
 			item.precludingHardpointSets = list3;
 		}
 		wm.hardpointSets = list2.ToArray();
+		hpIndexMap = list.ToArray();
 		R(string.Format("hardpoint sets: {0} -> {1} (removed {2})", hardpointSets.Length, list2.Count, string.Join(", ", names)));
 	}
 
@@ -2213,22 +2159,17 @@ internal static class Builder
 		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Expected Obj, but got Unknown
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Expected Obj, but got Unknown
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Expected Obj, but got Unknown
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
 		Vector3 val = new Vector3(1.15f, 0.68f, 4.35f) + OFF;
 		Vector3 val2 = (HasE("Gun_Muzzle") ? E("Gun_Muzzle") : val);
+		gunPortWorld = val2;
 		int num = 0;
 		int num2 = 0;
 		Gun[] componentsInChildren = tpl.GetComponentsInChildren<Gun>(true);
@@ -2241,7 +2182,7 @@ internal static class Builder
 				Transform[] array2 = array;
 				foreach (Transform val3 in array2)
 				{
-					if ((Object)val3 != (Object)null)
+					if ((Object)(object)val3 != (Object)null)
 					{
 						val3.position = val2;
 						val3.rotation = tpl.transform.rotation;
@@ -2255,7 +2196,7 @@ internal static class Builder
 				ParticleSystem[] array4 = array3;
 				foreach (ParticleSystem val4 in array4)
 				{
-					if ((Object)val4 != (Object)null)
+					if ((Object)(object)val4 != (Object)null)
 					{
 						((Component)val4).transform.position = val2;
 						((Component)val4).transform.rotation = tpl.transform.rotation;
@@ -2263,7 +2204,7 @@ internal static class Builder
 				}
 			}
 			Transform val5 = Get<Transform>(o, "ejectionTransform");
-			if ((Object)val5 != (Object)null)
+			if ((Object)(object)val5 != (Object)null)
 			{
 				val5.position = val2 + new Vector3(0.08f, -0.15f, -0.5f);
 			}
@@ -2277,9 +2218,8 @@ internal static class Builder
 		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Expected Obj, but got Unknown
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Expected Obj, but got Unknown
 		HardpointSet val = wm.hardpointSets.FirstOrDefault((HardpointSet s) => s != null && s.name == "Side Weapon Bays");
 		if (val == null || val.hardpoints == null || val.hardpoints.Count < 2)
 		{
@@ -2290,17 +2230,13 @@ internal static class Builder
 		Array emptyPylons = Array.CreateInstance(pylonField.FieldType.GetElementType(), 0);
 		Hardpoint val2 = val.hardpoints.First((Hardpoint h) =>
 		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0011: Expected Obj, but got Unknown
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			return (Object)h.transform != (Object)null && h.transform.position.x < 0f;
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			return (Object)(object)h.transform != (Object)null && h.transform.position.x < 0f;
 		});
 		Hardpoint val3 = val.hardpoints.First((Hardpoint h) =>
 		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0011: Expected Obj, but got Unknown
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			return (Object)h.transform != (Object)null && h.transform.position.x > 0f;
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			return (Object)(object)h.transform != (Object)null && h.transform.position.x > 0f;
 		});
 		HardpointSet val4 = new HardpointSet
 		{
@@ -2321,29 +2257,25 @@ internal static class Builder
 			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0027: Expected Obj, but got Unknown
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003e: Expected Obj, but got Unknown
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Expected Obj, but got Unknown
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Expected Obj, but got Unknown
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Expected Obj, but got Unknown
 			Vector3 position = E("MiG31_Pylon_" + pylon + "_Mount");
 			GameObject val5 = new GameObject("MiG31_hardpoint_" + pylon);
-			val5.transform.SetParent(((Object)val6.part != (Object)null) ? ((Component)val6.part).transform : tpl.transform, false);
+			val5.transform.SetParent(((Object)(object)val6.part != (Object)null) ? ((Component)val6.part).transform : tpl.transform, false);
 			val5.transform.position = position;
-			val5.transform.rotation = (((Object)val6.transform != (Object)null) ? val6.transform.rotation : tpl.transform.rotation);
+			val5.transform.rotation = (((Object)(object)val6.transform != (Object)null) ? val6.transform.rotation : tpl.transform.rotation);
 			Hardpoint val7 = new Hardpoint
 			{
 				transform = val5.transform,
@@ -2406,6 +2338,12 @@ internal static class Builder
 			foreach (Made item3 in item)
 			{
 				item3.go.transform.SetParent(transform, true);
+				string bkName = item3.o.name + "_BK";
+				Made bkMatch = made.FirstOrDefault((Made x) => x.o.name == bkName);
+				if (bkMatch != null && (Object)(object)bkMatch.go != (Object)null)
+				{
+					bkMatch.go.transform.SetParent(transform, true);
+				}
 			}
 			list2.Add(transform);
 			list3.Add(num);
@@ -2447,12 +2385,8 @@ internal static class Builder
 
 	private static void SetupLod(GameObject tpl, List<Made> made)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Expected Obj, but got Unknown
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Expected Obj, but got Unknown
 		LODGroup component = tpl.GetComponent<LODGroup>();
-		if ((Object)component == (Object)null)
+		if ((Object)(object)component == (Object)null)
 		{
 			return;
 		}
@@ -2463,41 +2397,23 @@ internal static class Builder
 		}
 		List<Renderer> list = (from r in tpl.GetComponentsInChildren<MeshRenderer>(true)
 			where ((Object)r).name.StartsWith("MiG31_")
-			select r).Select((Func<MeshRenderer, Renderer>)((MeshRenderer r) =>
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0007: Expected Obj, but got Unknown
-			return (Renderer)r;
-		})).ToList();
-		List<Renderer> list2 = made.Where((Made m) => (m.o.flags & 1) != 0 || m.o.kind == 2).Select((Func<Made, Renderer>)((Made m) =>
-		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Renderer)m.mr;
-		})).ToList();
+			select (Renderer)(object)r).ToList();
+		List<Renderer> list2 = (from m in made
+			where (m.o.flags & 1) != 0 || m.o.kind == 2
+			select (Renderer)(object)m.mr).ToList();
 		MeshRenderer[] componentsInChildren = tpl.GetComponentsInChildren<MeshRenderer>(true);
 		foreach (MeshRenderer val in componentsInChildren)
 		{
 			if (((Object)val).name.StartsWith("MiG31_flame_"))
 			{
-				list2.Add((Renderer)val);
+				list2.Add((Renderer)(object)val);
 			}
 		}
-		lODs[0].renderers = lODs[0].renderers.Where((Renderer r) =>
-		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Object)r != (Object)null;
-		}).Concat(list).Distinct()
+		lODs[0].renderers = lODs[0].renderers.Where((Renderer r) => (Object)(object)r != (Object)null).Concat(list).Distinct()
 			.ToArray();
 		if (lODs.Length > 1)
 		{
-			lODs[1].renderers = lODs[1].renderers.Where((Renderer r) =>
-			{
-				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-				//IL_000c: Expected Obj, but got Unknown
-				return (Object)r != (Object)null;
-			}).Concat(list2).Distinct()
+			lODs[1].renderers = lODs[1].renderers.Where((Renderer r) => (Object)(object)r != (Object)null).Concat(list2).Distinct()
 				.ToArray();
 		}
 		component.SetLODs(lODs);
@@ -2509,28 +2425,37 @@ internal static class Builder
 	{
 		MiG31Runtime miG31Runtime = tpl.AddComponent<MiG31Runtime>();
 		miG31Runtime.aircraft = tpl.GetComponent<Aircraft>();
-		List<Made> source = made.Where((Made m) => m.o.mats.Contains(0)).ToList();
-		miG31Runtime.skin = ((IEnumerable<Made>)source).Select((Func<Made, Renderer>)((Made m) =>
-		{
-			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-			//IL_000c: Expected Obj, but got Unknown
-			return (Renderer)m.mr;
-		})).ToArray();
+		List<Made> source = made.Where((Made m) => m.o.mats.Contains(0) && !m.o.name.Contains("_Internal") && !m.o.name.EndsWith("_BK")).ToList();
+		miG31Runtime.skin = source.Select((Made m) => (Renderer)(object)m.mr).ToArray();
 		miG31Runtime.skinParts = source.Select((Made m) => ((Component)m.go.transform).GetComponentInParent<UnitPart>(true)).ToArray();
+		List<Made> internals = made.Where((Made m) => (m.o.name.Contains("_Internal") && !m.o.name.Contains("Part_Intake_")) || m.o.name.EndsWith("_BK")).ToList();
+		miG31Runtime.internalRenderers = internals.Select((Made m) => (Renderer)(object)m.mr).ToArray();
+		miG31Runtime.internalParts = internals.Select((Made m) => ((Component)m.go.transform).GetComponentInParent<UnitPart>(true)).ToArray();
+		foreach (Made im in internals)
+		{
+			if ((Object)(object)im.mr != (Object)null)
+			{
+				((Renderer)im.mr).enabled = false;
+			}
+		}
+		miG31Runtime.gunPortLocal = tpl.transform.InverseTransformPoint(gunPortWorld);
+		miG31Runtime.hasGunPort = true;
 		miG31Runtime.gameShader = Materials.GameSkin;
 	}
 
 	private static void SetupFlightModel(GameObject tpl, LandingGear[] gears)
 	{
-		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019b: Expected Obj, but got Unknown
-		//IL_053e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0544: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03fd: Expected Obj, but got Unknown
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a8: Expected Obj, but got Unknown
+		//IL_0543: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0549: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0402: Expected Obj, but got Unknown
 		float num = Mathf.Clamp(1.4f, 0.5f, 3f);
-		float num2 = Mathf.Clamp(0.76f, 0.3f, 1.5f);
+		float num2 = Mathf.Clamp(MiG31Plugin.Agility, 0.3f, 1.5f);
 		float num3 = Mathf.Clamp(1.2f, 0.5f, 2f);
 		float num4 = Mathf.Lerp(1f, num3 * num3, 0.6f);
 		float num5 = Mathf.Lerp(1f, num3 * num3, 0.12f);
@@ -2543,20 +2468,28 @@ internal static class Builder
 			val.mass *= num;
 			num7 += val.mass;
 			string text = ((Object)val).name.ToLowerInvariant();
-			if (text.Contains("cockpit") || text.Contains("cabin") || text.Contains("nose"))
+			if (text.Contains("cockpit") || text.Contains("cabin") || text.Contains("nose") || text.Contains("fuselage"))
 			{
 				Traverse val2 = Traverse.Create((object)val).Field("armorProperties");
 				if (val2.FieldExists())
 				{
-					val2.Field("pierceArmor").SetValue((object)45f);
-					val2.Field("pierceTolerance").SetValue((object)25f);
-					val2.Field("blastArmor").SetValue((object)120f);
-					val2.Field("blastTolerance").SetValue((object)12f);
+					val2.Field("pierceArmor").SetValue((object)40f);
+					val2.Field("pierceTolerance").SetValue((object)24f);
+					val2.Field("blastArmor").SetValue((object)72f);
+					val2.Field("blastTolerance").SetValue((object)14f);
 				}
-				val.hitPoints = 250f;
+				val.hitPoints = 165f;
+			}
+			else if (text.Contains("wing2") || text.Contains("tail") || text.Contains("elevator") || text.Contains("flap") || text.Contains("aileron") || text.Contains("rudder"))
+			{
+				val.hitPoints = 90f;
+			}
+			else if (text.Contains("wing1"))
+			{
+				val.hitPoints = 120f;
 			}
 			AeroPart val3 = (AeroPart)((val is AeroPart) ? val : null);
-			if ((Object)(object)val3 == (Object)null)
+			if ((Object)val3 == (Object)null)
 			{
 				continue;
 			}
@@ -2566,12 +2499,24 @@ internal static class Builder
 			{
 				continue;
 			}
+			float jForce = 2.4f;
+			float jTorque = 2.8f;
+			if (text.Contains("wing2") || text.Contains("tail") || text.Contains("elevator") || text.Contains("flap"))
+			{
+				jForce = 1.05f;
+				jTorque = 1.05f;
+			}
+			else if (text.Contains("wing1"))
+			{
+				jForce = 1.25f;
+				jTorque = 1.30f;
+			}
 			foreach (object item in array)
 			{
 				if (item != null)
 				{
-					Mul(item, "breakForce", num * num3 * 2.4f);
-					Mul(item, "breakTorque", num * num3 * num3 * 2.4f);
+					Mul(item, "breakForce", jForce);
+					Mul(item, "breakTorque", jTorque);
 				}
 			}
 		}
@@ -2582,7 +2527,7 @@ internal static class Builder
 			Mul(o, "rollRange", num2);
 			Mul(o, "yawRange", Mathf.Lerp(1f, num2, 0.5f));
 		}
-		float num8 = Mathf.Clamp(MiG31Plugin.ThrustScale, 0.5f, 2.5f);
+		float num8 = Mathf.Clamp(MiG31Plugin.ThrustScale, 0.5f, 3.5f);
 		float num9 = 0f;
 		float num10 = 0f;
 		int num11 = 0;
@@ -2626,23 +2571,31 @@ internal static class Builder
 			object value2 = Traverse.Create((object)componentsInChildren4[k]).Field("flyByWire").GetValue();
 			if (value2 != null)
 			{
-				Set(value2, "gLimitPositive", 5.5f);
+				Set(value2, "gLimitPositive", MiG31Plugin.GLimit);
 				Mul(value2, "maxRollSpeed", num2);
 				Mul(value2, "maxRollAngularVel", num2);
 				Mul(value2, "maxPitchAngularVel", Mathf.Lerp(1f, num2, 0.8f));
-				Set(value2, "alphaLimiter", 18f);
-				Mul(value2, "cornerSpeed", 1.15f);
-				Set<Vector3>(value2, "inputSmoothing", new Vector3(0.06f, 0.05f, 0.05f) / num2);
+				Set(value2, "alphaLimiter", 20f);
+				Mul(value2, "cornerSpeed", 1.22f);
+				Set<Vector3>(value2, "inputSmoothing", new Vector3(0.088f, 0.078f, 0.072f));
 			}
 		}
 		foreach (LandingGear o2 in gears)
 		{
 			Mul(o2, "foldSpeed", Mathf.Clamp(0.5f, 0.2f, 2f));
-			Mul(o2, "springRate", num);
-			Mul(o2, "dampingRate", num);
+			Mul(o2, "springRate", num * 1.35f);
+			Mul(o2, "dampingRate", num * 1.40f);
 			Mul(o2, "mass", num);
+			try
+			{
+				Traverse stTr = Traverse.Create((object)o2).Field("steeringAngle");
+				if (stTr.FieldExists()) stTr.SetValue((object)Mathf.Min(30f, stTr.GetValue<float>()));
+				Traverse msTr = Traverse.Create((object)o2).Field("maxSteerAngle");
+				if (msTr.FieldExists()) msTr.SetValue((object)Mathf.Min(30f, msTr.GetValue<float>()));
+			}
+			catch { }
 		}
-		R($"flight model: mass {num6:F0} -> {num7:F0} kg, wing area x{num4:F2}, drag x{num5:F2}, thrust x{num8}, agility {num2}, no TVC, g limit {5.5f}, gear speed x{0.5f}");
+		R($"flight model: mass {num6:F0} -> {num7:F0} kg, wing area x{num4:F2}, drag x{num5:F2}, thrust x{num8}, agility {num2}, no TVC, g limit {MiG31Plugin.GLimit}, gear speed x{0.5f}");
 	}
 
 	private static void SetupParameters(AircraftParameters par, AircraftParameters donor)
@@ -2652,25 +2605,24 @@ internal static class Builder
 		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0126: Expected Obj, but got Unknown
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Expected Obj, but got Unknown
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Expected Obj, but got Unknown
-		par.aircraftGLimit = 5.5f;
-		par.cornerSpeed = donor.cornerSpeed * 1.25f;
-		par.turningRadius = donor.turningRadius * 1.7f;
-		par.takeoffSpeed = donor.takeoffSpeed * 1.15f;
+		par.aircraftGLimit = MiG31Plugin.GLimit;
+		par.PIDReferenceAirspeed = donor.PIDReferenceAirspeed * 1.30f;
+		par.cornerSpeed = donor.cornerSpeed * 1.22f;
+		par.turningRadius = donor.turningRadius * 1.55f;
+		par.takeoffSpeed = donor.takeoffSpeed * 1.12f;
 		par.takeoffDistance = donor.takeoffDistance * 1.35f;
-		par.landingSpeed = donor.landingSpeed * 1.08f;
+		par.landingSpeed = donor.landingSpeed * 1.06f;
 		par.approachSpeed = donor.approachSpeed * 1.08f;
 		float maxSpeed = par.maxSpeed;
 		par.maxSpeed = MiG31Plugin.EngineMaxSpeed;
 		R($"maxSpeed: donor {maxSpeed:F0} -> {par.maxSpeed:F0} m/s; cornerSpeed {par.cornerSpeed:F0}");
-		AssetReferenceLiveryData assetReference = donor.liveries.FirstOrDefault((Livery l) => l != null && l.assetReference != null)?.assetReference;
-		List<Livery> list = new List<Livery>();
+		WeaponManager wm = (MiG31Plugin.Template != null) ? MiG31Plugin.Template.GetComponent<Aircraft>()?.weaponManager : null;
+		int newCount = (wm?.hardpointSets != null) ? wm.hardpointSets.Length : 0;
+		AssetReferenceLiveryData assetReference = donor.liveries.FirstOrDefault((AircraftParameters.Livery l) => l != null && l.assetReference != null)?.assetReference;
+		List<AircraftParameters.Livery> list = new List<AircraftParameters.Livery>();
 		for (int num = 0; num < Materials.SkinLabels.Length; num++)
 		{
-			list.Add(new Livery
+			list.Add(new AircraftParameters.Livery
 			{
 				name = Materials.SkinLabels[num],
 				faction = GetFaction(Materials.SkinFactions[num]),
@@ -2678,23 +2630,47 @@ internal static class Builder
 			});
 		}
 		par.liveries = list;
-		R(string.Format("liveries: {0} (3 neutral, 1 Boscali, 1 Primeva); faction lookup Boscali={1} Primeva={2}", list.Count, (Object)GetFaction("Boscali") != (Object)null, (Object)GetFaction("Primeva") != (Object)null));
+		R(string.Format("liveries: {0} (3 neutral, 1 Boscali, 1 Primeva); faction lookup Boscali={1} Primeva={2}", list.Count, (Object)(object)GetFaction("Boscali") != (Object)null, (Object)(object)GetFaction("Primeva") != (Object)null));
+	}
+
+	private static Loadout RemapLoadout(Loadout src, int[] map, int newCount, HardpointSet[] sets)
+	{
+		List<Loadout.Mount> oldMounts = src.mounts;
+		List<Loadout.Mount> newMounts = new List<Loadout.Mount>(newCount);
+		for (int i = 0; i < newCount; i++)
+		{
+			newMounts.Add(Loadout.Mount.Empty);
+		}
+		if (oldMounts != null)
+		{
+			for (int i = 0; i < oldMounts.Count && i < map.Length; i++)
+			{
+				int ni = map[i];
+				if (ni >= 0 && ni < newCount)
+				{
+					newMounts[ni] = oldMounts[i];
+				}
+			}
+		}
+		// Enforce mutual exclusivity: if centre heavy station has a weapon, clear belly stations
+		if (sets != null)
+		{
+			int cIdx = Array.FindIndex(sets, (HardpointSet x) => x != null && x.name == "Forward Weapon Bay");
+			int sIdx = Array.FindIndex(sets, (HardpointSet x) => x != null && x.name == "Side Weapon Bays");
+			int rIdx = Array.FindIndex(sets, (HardpointSet x) => x != null && x.name == "Rear Belly Stations");
+			if (cIdx >= 0 && cIdx < newMounts.Count && (Object)(object)newMounts[cIdx].WeaponMount != (Object)null)
+			{
+				if (sIdx >= 0 && sIdx < newMounts.Count) newMounts[sIdx] = Loadout.Mount.Empty;
+				if (rIdx >= 0 && rIdx < newMounts.Count) newMounts[rIdx] = Loadout.Mount.Empty;
+			}
+		}
+		Loadout res = new Loadout(newMounts);
+		res.DebugCopyRuntimeToInspector();
+		return res;
 	}
 
 	private static Faction GetFaction(string name)
 	{
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Expected Obj, but got Unknown
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Expected Obj, but got Unknown
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Expected Obj, but got Unknown
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Expected Obj, but got Unknown
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Expected Obj, but got Unknown
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Expected Obj, but got Unknown
 		if (string.IsNullOrEmpty(name))
 		{
 			return null;
@@ -2706,49 +2682,54 @@ internal static class Builder
 		Faction val = null;
 		try
 		{
-			val = FactionRegistry.FactionFromName(name);
+			val = Resources.FindObjectsOfTypeAll<Faction>().FirstOrDefault((Faction x) => (Object)(object)x != (Object)null && string.Equals(x.factionName, name, StringComparison.OrdinalIgnoreCase));
 		}
 		catch
 		{
 		}
-		if ((Object)val == (Object)null)
+		if ((Object)(object)val == (Object)null)
 		{
 			try
 			{
-				val = GameAssets.i?.defaultFactions?.FirstOrDefault((Faction x) =>
-				{
-					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-					//IL_000c: Expected Obj, but got Unknown
-					return (Object)x != (Object)null && x.factionName == name;
-				});
+				val = FactionRegistry.FactionFromName(name);
 			}
 			catch
 			{
 			}
 		}
-		if ((Object)val == (Object)null)
+		if ((Object)(object)val == (Object)null)
+		{
+			try
+			{
+				val = GameAssets.i?.defaultFactions?.FirstOrDefault((Faction x) => (Object)(object)x != (Object)null && x.factionName == name);
+			}
+			catch
+			{
+			}
+		}
+		if ((Object)(object)val == (Object)null)
 		{
 			try
 			{
 				Encyclopedia i = Encyclopedia.i;
-				if ((Object)i != (Object)null)
+				if ((Object)(object)i != (Object)null)
 				{
 					foreach (AircraftDefinition item in i.aircraft)
 					{
-						List<Livery> list = item?.aircraftParameters?.liveries;
+						List<AircraftParameters.Livery> list = item?.aircraftParameters?.liveries;
 						if (list == null)
 						{
 							continue;
 						}
-						foreach (Livery item2 in list)
+						foreach (AircraftParameters.Livery item2 in list)
 						{
-							if ((Object)(item2?.faction) != (Object)null && item2.faction.factionName == name)
+							if ((Object)(object)item2?.faction != (Object)null && item2.faction.factionName == name)
 							{
 								val = item2.faction;
 								break;
 							}
 						}
-						if ((Object)val != (Object)null)
+						if ((Object)(object)val != (Object)null)
 						{
 							break;
 						}
@@ -2759,7 +2740,7 @@ internal static class Builder
 			{
 			}
 		}
-		if ((Object)val == (Object)null)
+		if ((Object)(object)val == (Object)null)
 		{
 			val = ScriptableObject.CreateInstance<Faction>();
 			val.factionName = name;
@@ -2798,12 +2779,8 @@ internal static class Builder
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Expected Obj, but got Unknown
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Expected Obj, but got Unknown
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 		if (Mathf.Abs(k - 1f) < 0.001f)
 		{
 			return;
@@ -2823,14 +2800,14 @@ internal static class Builder
 		}
 		WeaponManager weaponManager = tpl.GetComponent<Aircraft>().weaponManager;
 		HashSet<Transform> hashSet = new HashSet<Transform>();
-		if ((Object)weaponManager != (Object)null)
+		if ((Object)(object)weaponManager != (Object)null)
 		{
 			HardpointSet[] hardpointSets = weaponManager.hardpointSets;
 			for (int l = 0; l < hardpointSets.Length; l++)
 			{
 				foreach (Hardpoint hardpoint in hardpointSets[l].hardpoints)
 				{
-					if ((Object)(hardpoint?.transform) != (Object)null && hashSet.Add(hardpoint.transform))
+					if ((Object)(object)hardpoint?.transform != (Object)null && hashSet.Add(hardpoint.transform))
 					{
 						hardpoint.transform.localScale = hardpoint.transform.localScale / k;
 					}
